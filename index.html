@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frankim Services – Hardware Store, Thika Road</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ========================================================
+       OPEN / CLOSED STATUS BAR — VERY TOP OF PAGE
+  ======================================================== -->
+  <div class="status-bar" id="statusBar">
+    <div class="status-bar-inner">
+      <span class="status-pulse" id="statusPulse"></span>
+      <strong id="statusText">Checking store hours…</strong>
+      <span class="status-sep">|</span>
+      <span id="statusHours" class="status-hours"></span>
+    </div>
+  </div>
+
+  <!-- ===== TOPBAR ===== -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span><i class="fa fa-map-marker-alt"></i> Thika Road, Nairobi</span>
+      <span class="tb-div">|</span>
+      <span><i class="fa fa-envelope"></i> frankimservices@gmail.com</span>
+      <span class="tb-div">|</span>
+      <div class="topbar-phones">
+        <a href="tel:0733227794"><i class="fa fa-phone"></i> 0733 22 77 94</a>
+        <a href="tel:0728671110"><i class="fa fa-phone"></i> 0728 67 11 10</a>
+        <a href="tel:0737898403"><i class="fa fa-phone"></i> 0737 89 84 03</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-icon">
+          <svg width="40" height="38" viewBox="0 0 40 38" fill="none">
+            <polygon points="20,2 38,18 2,18" fill="#C9A84C"/>
+            <rect x="13" y="18" width="14" height="16" rx="1" fill="#C9A84C"/>
+            <rect x="16" y="21" width="4" height="4" fill="#2A2A8F" opacity="0.55"/>
+            <rect x="22" y="21" width="4" height="4" fill="#2A2A8F" opacity="0.55"/>
+            <rect x="17.5" y="27" width="5" height="7" fill="#2A2A8F" opacity="0.55"/>
+            <rect x="26" y="8" width="3" height="7" fill="#C9A84C"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">FRANKIM</span>
+          <span class="brand-sub">SERVICES</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#video-section">Our Store</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="toggleCart()">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a href="tel:0733227794" class="call-now-btn"><i class="fa fa-phone"></i> Call Now</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       HERO SECTION — VIDEO BACKGROUND + DECORATIONS
+  ======================================================== -->
+  <section class="hero" id="home">
+
+    <!-- Video / wallpaper background -->
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted loop playsinline
+        poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=85">
+        <source src="https://videos.pexels.com/video-files/5824829/5824829-hd_1920_1080_25fps.mp4" type="video/mp4"/>
+        <source src="https://videos.pexels.com/video-files/3773514/3773514-hd_1920_1080_25fps.mp4" type="video/mp4"/>
+      </video>
+      <!-- Layered overlays for drama -->
+      <div class="hero-ov-base"></div>
+      <div class="hero-ov-grad"></div>
+      <div class="hero-ov-diag"></div>
+    </div>
+
+    <!-- Decorative geometric elements -->
+    <div class="hero-geo geo-ring-1"></div>
+    <div class="hero-geo geo-ring-2"></div>
+    <div class="hero-geo geo-dots"></div>
+    <div class="hero-geo geo-line-h"></div>
+    <div class="hero-geo geo-line-v"></div>
+    <div class="hero-geo geo-corner-tl"></div>
+    <div class="hero-geo geo-corner-br"></div>
+
+    <!-- Gold diagonal accent bar -->
+    <div class="hero-gold-stripe"></div>
+
+    <!-- Main content -->
+    <div class="hero-content">
+
+      <!-- Live store status badge inside hero -->
+      <div class="hero-live-badge" id="heroLiveBadge">
+        <span class="hlb-dot" id="hlbDot"></span>
+        <span id="hlbText">Checking…</span>
+      </div>
+
+      <p class="hero-eyebrow">
+        <span class="ey-line"></span>
+        Thika Road's Premier Hardware Store
+        <span class="ey-line"></span>
+      </p>
+
+      <h1 class="hero-h1">
+        <span class="h1-top">Building Kenya</span>
+        <span class="h1-mid">One Project <em>at a Time</em></span>
+      </h1>
+
+      <p class="hero-sub">
+        Quality iron sheets · cement · timber · pipes · paints · tools &amp; more —
+        everything you need, right here on Thika Road.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#products" class="hbtn primary"><i class="fa fa-th-large"></i> Browse Products</a>
+        <a href="tel:0733227794" class="hbtn outline"><i class="fa fa-phone"></i> Call to Order</a>
+        <a href="https://wa.me/254733227794" target="_blank" class="hbtn wa"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <div class="hero-stats-bar">
+        <div class="hstat">
+          <span class="hstat-num">500<sup>+</sup></span>
+          <span class="hstat-lbl">Products</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num">10<sup>+</sup></span>
+          <span class="hstat-lbl">Years on Thika Rd</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num">1K<sup>+</sup></span>
+          <span class="hstat-lbl">Happy Customers</span>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <span class="hstat-num">7</span>
+          <span class="hstat-lbl">Days Open</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#announce" class="hero-scroll"><i class="fa fa-chevron-down"></i></a>
+  </section>
+
+  <!-- ===== ANNOUNCEMENT STRIP ===== -->
+  <div class="announce-strip" id="announce">
+    <div class="ann-icon"><i class="fa fa-bullhorn"></i></div>
+    <div class="ann-track-wrap">
+      <div class="ann-track">
+        <span>🏗️ Free delivery on orders above Ksh 10,000 within Thika Road</span>
+        <span class="ann-sep">◆</span>
+        <span>⚡ Bulk &amp; wholesale discounts available — Call us for a quote</span>
+        <span class="ann-sep">◆</span>
+        <span>🎨 Latest Dulux &amp; Crown paint collections now in stock</span>
+        <span class="ann-sep">◆</span>
+        <span>🔩 Iron sheets, ridge caps &amp; roofing accessories available</span>
+        <span class="ann-sep">◆</span>
+        <span>💳 Pay via M-Pesa · Bank Transfer · Cash on Delivery</span>
+        <span class="ann-sep">◆</span>
+        <span>🏗️ Free delivery on orders above Ksh 10,000 within Thika Road</span>
+        <span class="ann-sep">◆</span>
+        <span>⚡ Bulk &amp; wholesale discounts available — Call us for a quote</span>
+        <span class="ann-sep">◆</span>
+        <span>🎨 Latest Dulux &amp; Crown paint collections now in stock</span>
+        <span class="ann-sep">◆</span>
+        <span>🔩 Iron sheets, ridge caps &amp; roofing accessories available</span>
+        <span class="ann-sep">◆</span>
+        <span>💳 Pay via M-Pesa · Bank Transfer · Cash on Delivery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       PRODUCT CATEGORIES
+  ======================================================== -->
+  <section class="categories" id="products">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">What We Stock</p>
+        <h2>Product <span class="gold">Categories</span></h2>
+        <p class="sub-text">From foundations to finishes — everything a builder needs under one roof</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card big" onclick="filterProducts('roofing',null)">
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=900&q=85" alt="Iron Sheets"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-home"></i></div>
+            <h3>Iron Sheets &amp; Roofing</h3>
+            <p>Mabati, ridge caps, nails &amp; fasteners</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('cement',null)">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=85" alt="Cement"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-cubes"></i></div>
+            <h3>Cement &amp; Concrete</h3>
+            <p>Portland cement, sand &amp; ballast</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('timber',null)">
+          <img src="https://images.unsplash.com/photo-1542621334-a254cf47733d?w=700&q=85" alt="Timber"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-tree"></i></div>
+            <h3>Timber &amp; Wood</h3>
+            <p>Treated timber, plywood &amp; MDF</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('pipes',null)">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85" alt="Pipes"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-tint"></i></div>
+            <h3>Pipes &amp; Plumbing</h3>
+            <p>PVC, PPR, GI pipes &amp; fittings</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('paint',null)">
+          <img src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=700&q=85" alt="Paints"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-paint-brush"></i></div>
+            <h3>Paints &amp; Finishes</h3>
+            <p>Dulux, Crown, primers &amp; varnishes</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('tools',null)">
+          <img src="https://images.unsplash.com/photo-1581166416958-a1d51baf3975?w=700&q=85" alt="Tools"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-tools"></i></div>
+            <h3>Tools &amp; Hardware</h3>
+            <p>Hand tools, power tools &amp; nails</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('electrical',null)">
+          <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=700&q=85" alt="Electrical"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-bolt"></i></div>
+            <h3>Electrical Supplies</h3>
+            <p>Cables, DB boxes, MCBs &amp; conduit</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterProducts('sanitary',null)">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=700&q=85" alt="Sanitary"/>
+          <div class="cat-info">
+            <div class="cat-ic"><i class="fa fa-bath"></i></div>
+            <h3>Sanitary &amp; Bathroom</h3>
+            <p>Toilets, sinks, taps &amp; tiles</p>
+            <span class="see-more">Browse <i class="fa fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS LISTING ===== -->
+  <section class="prod-listing">
+    <div class="container">
+      <div class="prod-header">
+        <h2>Our <span class="gold">Products</span></h2>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab active" onclick="filterProducts('all',this)">All</button>
+          <button class="tab" onclick="filterProducts('roofing',this)">Roofing</button>
+          <button class="tab" onclick="filterProducts('cement',this)">Cement</button>
+          <button class="tab" onclick="filterProducts('timber',this)">Timber</button>
+          <button class="tab" onclick="filterProducts('pipes',this)">Pipes</button>
+          <button class="tab" onclick="filterProducts('paint',this)">Paints</button>
+          <button class="tab" onclick="filterProducts('tools',this)">Tools</button>
+          <button class="tab" onclick="filterProducts('electrical',this)">Electrical</button>
+          <button class="tab" onclick="filterProducts('sanitary',this)">Sanitary</button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="bulk-cta">
+        <div>
+          <h3>Need bulk pricing or can't find what you're looking for?</h3>
+          <p>We stock over 500 products. Call us and we'll source it for you.</p>
+        </div>
+        <div class="bulk-btns">
+          <a href="tel:0733227794" class="btn-primary"><i class="fa fa-phone"></i> Call for Quote</a>
+          <a href="https://wa.me/254733227794" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       VIDEO SHOWCASE — REAL STORE FOOTAGE
+  ======================================================== -->
+  <section class="vid-section" id="video-section">
+    <div class="vid-bg-pattern"></div>
+    <div class="container">
+      <div class="vid-layout">
+
+        <div class="vid-text-col">
+          <p class="eyebrow light">See Us In Action</p>
+          <h2 class="white-h2">Experience <span>Frankim<br>Services</span></h2>
+          <p class="vid-desc">Step inside Frankim Services on Thika Road — a fully stocked hardware store where customers find everything they need, from roofing materials to the finest interior finishes. Our experienced team is always ready to guide every purchase.</p>
+          <div class="vid-feats">
+            <div class="vfeat"><i class="fa fa-check-circle"></i> 500+ products always in stock</div>
+            <div class="vfeat"><i class="fa fa-check-circle"></i> Experienced staff guide every purchase</div>
+            <div class="vfeat"><i class="fa fa-check-circle"></i> Wholesale &amp; retail for all customers</div>
+            <div class="vfeat"><i class="fa fa-check-circle"></i> Delivery straight to your construction site</div>
+            <div class="vfeat"><i class="fa fa-check-circle"></i> M-Pesa, bank &amp; cash payments accepted</div>
+          </div>
+          <div class="vid-actions">
+            <a href="tel:0733227794" class="btn-primary"><i class="fa fa-phone"></i> Talk to Our Team</a>
+            <a href="#contact" class="btn-ghost">Get Directions <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="vid-player-col">
+          <div class="vid-frame">
+            <video class="store-vid" controls preload="metadata"
+              poster="https://images.unsplash.com/photo-1581166416958-a1d51baf3975?w=900&q=85">
+              <source src="https://videos.pexels.com/video-files/5908226/5908226-hd_1920_1080_25fps.mp4" type="video/mp4"/>
+              <source src="https://videos.pexels.com/video-files/4116573/4116573-hd_1920_1080_25fps.mp4" type="video/mp4"/>
+            </video>
+            <div class="vid-play-overlay" id="vidOverlay" onclick="playVid()">
+              <div class="play-circle"><i class="fa fa-play"></i></div>
+              <p>Watch Our Store</p>
+            </div>
+          </div>
+          <div class="vid-caption"><i class="fa fa-store"></i> Frankim Services — Thika Road, Nairobi</div>
+
+          <!-- Second store image below video -->
+          <div class="store-img-grid">
+            <img src="https://images.unsplash.com/photo-1558618047-f4e60a3d2c8a?w=500&q=80" alt="Inside store"/>
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=80" alt="Construction supplies"/>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services-sec" id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">What We Offer</p>
+        <h2>Our <span class="gold">Services</span></h2>
+        <p class="sub-text">More than just a hardware store — your full construction partner</p>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fa fa-truck"></i></div>
+          <h3>Delivery Service</h3>
+          <p>We deliver building materials directly to your site. Free delivery on orders above Ksh 10,000 on Thika Road.</p>
+        </div>
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fa fa-calculator"></i></div>
+          <h3>Material Estimation</h3>
+          <p>Not sure how much you need? Our team helps you calculate exact quantities for your project — free of charge.</p>
+        </div>
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fa fa-tags"></i></div>
+          <h3>Wholesale &amp; Bulk</h3>
+          <p>Special pricing for contractors, developers, and bulk buyers. Call us for competitive wholesale quotes today.</p>
+        </div>
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fa fa-headset"></i></div>
+          <h3>Expert Advice</h3>
+          <p>Our experienced staff guide you on the best materials for your specific project and budget requirements.</p>
+        </div>
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fa fa-mobile-alt"></i></div>
+          <h3>M-Pesa Payments</h3>
+          <p>Pay easily via M-Pesa STK Push, bank transfer, or cash. We also accept deposits for large orders.</p>
+        </div>
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fa fa-boxes"></i></div>
+          <h3>Stock Reservation</h3>
+          <p>Reserve your items with a deposit and collect when ready. Perfect for phased construction projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       TESTIMONIALS — CUSTOMER REVIEWS
+  ======================================================== -->
+  <section class="testi-sec" id="testimonials">
+    <div class="testi-deco-left"></div>
+    <div class="testi-deco-right"></div>
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Customer Reviews</p>
+        <h2>What Our <span class="gold">Customers Say</span></h2>
+        <p class="sub-text">Trusted by homeowners, contractors and developers across Thika Road and beyond</p>
+        <div class="overall-rating">
+          <div class="stars-row">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            <i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i>
+          </div>
+          <span class="rating-score">4.8</span>
+          <span class="rating-label">out of 5 &nbsp;·&nbsp; 120+ reviews</span>
+        </div>
+      </div>
+
+      <div class="testi-grid">
+
+        <div class="testi-card featured-card">
+          <div class="tq-icon"><i class="fa fa-quote-left"></i></div>
+          <p class="testi-text">"Frankim Services is my go-to hardware on Thika Road. I've been building my maisonette and they've supplied everything from cement to electrical fittings. The staff are very knowledgeable and always help me get the right materials at the right price. Highly recommended to any builder!"</p>
+          <div class="testi-foot">
+            <div class="tav" style="background:#2A2A8F">JK</div>
+            <div class="tinfo"><strong>James Kariuki</strong><span>Homeowner, Ruiru</span></div>
+            <div class="tstars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="tq-icon"><i class="fa fa-quote-left"></i></div>
+          <p class="testi-text">"As a contractor, I need reliable suppliers. Frankim has never let me down. Their timber and iron sheets are quality, delivery is always on time, and the pricing is very competitive. I send all my clients here."</p>
+          <div class="testi-foot">
+            <div class="tav" style="background:#C9A84C;color:#1e1e6e">PM</div>
+            <div class="tinfo"><strong>Peter Mwangi</strong><span>Building Contractor, Nairobi</span></div>
+            <div class="tstars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="tq-icon"><i class="fa fa-quote-left"></i></div>
+          <p class="testi-text">"I called to order cement and mabati and within hours it was delivered to my site. The team was professional and even helped me work out the correct quantities. Outstanding delivery service!"</p>
+          <div class="testi-foot">
+            <div class="tav" style="background:#16a34a">FN</div>
+            <div class="tinfo"><strong>Faith Njeri</strong><span>Property Developer, Juja</span></div>
+            <div class="tstars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="tq-icon"><i class="fa fa-quote-left"></i></div>
+          <p class="testi-text">"The paint selection here is outstanding — Dulux, Crown, all the best brands. Staff helped me choose the perfect finish for my exterior walls. Will definitely come back for my next renovation project."</p>
+          <div class="testi-foot">
+            <div class="tav" style="background:#7c3aed">RO</div>
+            <div class="tinfo"><strong>Rose Odhiambo</strong><span>Interior Designer, Nairobi</span></div>
+            <div class="tstars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="tq-icon"><i class="fa fa-quote-left"></i></div>
+          <p class="testi-text">"Ordered a full roofing package — iron sheets, ridge caps, nails and timber — everything in one place. The prices beat all the other shops I checked on Thika Road. Very satisfied customer!"</p>
+          <div class="testi-foot">
+            <div class="tav" style="background:#dc2626">DK</div>
+            <div class="tinfo"><strong>David Kamau</strong><span>Landlord, Githurai</span></div>
+            <div class="tstars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="tq-icon"><i class="fa fa-quote-left"></i></div>
+          <p class="testi-text">"I love that I can pay via M-Pesa and call to confirm my order. They even helped me estimate how many tiles I needed for my bathroom. Great team, great service, great products every time!"</p>
+          <div class="testi-foot">
+            <div class="tav" style="background:#0891b2">AN</div>
+            <div class="tinfo"><strong>Agnes Njoroge</strong><span>Homeowner, Thika Road</span></div>
+            <div class="tstars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="testi-bottom-cta">
+        <p>Had a great experience at Frankim? <strong>Help others find us!</strong></p>
+        <a href="https://wa.me/254733227794?text=Hi!%20I%20want%20to%20share%20my%20review%20for%20Frankim%20Services" target="_blank" class="btn-primary">
+          <i class="fab fa-whatsapp"></i> Share Your Review on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about-sec" id="about">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-imgs">
+          <div class="aimg-main">
+            <img src="https://images.unsplash.com/photo-1558618047-f4e60a3d2c8a?w=800&q=85" alt="Frankim store"/>
+          </div>
+          <div class="aimg-small">
+            <img src="https://images.unsplash.com/photo-1581166416958-a1d51baf3975?w=500&q=85" alt="Hardware tools"/>
+          </div>
+          <div class="about-yrs-badge">
+            <span class="yrs-num">10+</span>
+            <span class="yrs-lbl">Years of<br>Excellence</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="eyebrow">About Frankim Services</p>
+          <h2>Thika Road's <span class="gold">Trusted</span><br>Hardware Partner</h2>
+          <p>Frankim Services has been supplying quality building materials to homeowners, contractors, and developers along Thika Road for over a decade. We stock genuine products from trusted brands at competitive prices.</p>
+          <p>Whether you're building from scratch, renovating, or need a quick fix — our team is always ready to help. We serve both retail customers and bulk buyers with the same dedication.</p>
+          <div class="about-feats">
+            <div class="afeat"><i class="fa fa-check-circle"></i> Genuine branded products only</div>
+            <div class="afeat"><i class="fa fa-check-circle"></i> Competitive wholesale pricing</div>
+            <div class="afeat"><i class="fa fa-check-circle"></i> Expert guidance from trained staff</div>
+            <div class="afeat"><i class="fa fa-check-circle"></i> M-Pesa &amp; all payment methods</div>
+            <div class="afeat"><i class="fa fa-check-circle"></i> Site delivery available</div>
+            <div class="afeat"><i class="fa fa-check-circle"></i> Free quantity estimation</div>
+          </div>
+          <div class="hours-card">
+            <div class="hours-head">
+              <i class="fa fa-clock"></i> <strong>Business Hours</strong>
+              <span class="hours-live" id="hoursLive"></span>
+            </div>
+            <div class="hours-rows">
+              <div class="hrow"><span>Monday – Saturday</span><span class="htime">7:00 AM – 8:00 PM</span></div>
+              <div class="hrow sunday"><span>Sunday</span><span class="htime">10:00 AM – 4:00 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact-sec" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Contact &amp; <span class="gold">Find Us</span></h2>
+        <p class="sub-text">Call, WhatsApp or visit us on Thika Road — we're always here to help</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-left">
+          <h3>Reach Us Directly</h3>
+          <div class="cinfo-item"><div class="ci-icon"><i class="fa fa-map-marker-alt"></i></div><div><strong>Location</strong><p>Thika Road, Nairobi, Kenya</p></div></div>
+          <div class="cinfo-item"><div class="ci-icon"><i class="fa fa-phone"></i></div><div><strong>Phone Numbers</strong><p><a href="tel:0733227794">0733 22 77 94</a></p><p><a href="tel:0728671110">0728 67 11 10</a></p><p><a href="tel:0737898403">0737 89 84 03</a></p></div></div>
+          <div class="cinfo-item"><div class="ci-icon"><i class="fa fa-envelope"></i></div><div><strong>Email</strong><p><a href="mailto:frankimservices@gmail.com">frankimservices@gmail.com</a></p></div></div>
+          <div class="call-row">
+            <a href="tel:0733227794" class="cbtn"><i class="fa fa-phone"></i> Line 1</a>
+            <a href="tel:0728671110" class="cbtn outline"><i class="fa fa-phone"></i> Line 2</a>
+            <a href="https://wa.me/254733227794" target="_blank" class="cbtn wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+          <div class="pay-chips">
+            <span class="pchip mpesa"><i class="fa fa-mobile-alt"></i> M-Pesa</span>
+            <span class="pchip bank"><i class="fa fa-university"></i> Bank</span>
+            <span class="pchip cash"><i class="fa fa-money-bill"></i> Cash</span>
+          </div>
+        </div>
+        <div class="contact-right">
+          <h3>Send an Enquiry</h3>
+          <form id="contactForm" onsubmit="handleContactForm(event)">
+            <div class="frow">
+              <div class="fgrp"><label>Your Name</label><input type="text" id="cName" placeholder="e.g. John Kamau" required/></div>
+              <div class="fgrp"><label>Phone Number</label><input type="tel" id="cPhone" placeholder="07XXXXXXXX" required/></div>
+            </div>
+            <div class="fgrp"><label>Email (optional)</label><input type="email" id="cEmail" placeholder="your@email.com"/></div>
+            <div class="fgrp">
+              <label>What do you need?</label>
+              <select id="cCategory">
+                <option value="">Select category</option>
+                <option>Iron Sheets / Roofing</option><option>Cement &amp; Concrete</option>
+                <option>Timber &amp; Wood</option><option>Pipes &amp; Plumbing</option>
+                <option>Paints &amp; Finishes</option><option>Tools &amp; Hardware</option>
+                <option>Electrical Supplies</option><option>Sanitary &amp; Bathroom</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+            <div class="fgrp"><label>Message / Details</label><textarea id="cMessage" rows="4" placeholder="Describe what you need, quantities, delivery requirements..."></textarea></div>
+            <button type="submit" class="btn-primary full-w"><i class="fa fa-paper-plane"></i> Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63822.84!2d36.89!3d-1.21!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f17526da7a6eb%3A0x4f7a6d3b3a4a2b1d!2sThika%20Road%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1700000000000"
+          width="100%" height="340" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="fg-brand">
+            <a href="#home" class="brand">
+              <div class="brand-icon">
+                <svg width="38" height="36" viewBox="0 0 40 38" fill="none">
+                  <polygon points="20,2 38,18 2,18" fill="#C9A84C"/>
+                  <rect x="13" y="18" width="14" height="16" rx="1" fill="#C9A84C"/>
+                </svg>
+              </div>
+              <div class="brand-text">
+                <span class="brand-name">FRANKIM</span>
+                <span class="brand-sub">SERVICES</span>
+              </div>
+            </a>
+            <p>Your trusted hardware partner on Thika Road. Quality products, fair prices, expert advice — always.</p>
+            <div class="social-row">
+              <a href="https://wa.me/254733227794" target="_blank"><i class="fab fa-whatsapp"></i></a>
+              <a href="mailto:frankimservices@gmail.com"><i class="fa fa-envelope"></i></a>
+              <a href="tel:0733227794"><i class="fa fa-phone"></i></a>
+            </div>
+          </div>
+          <div class="fg-col">
+            <h4>Products</h4>
+            <ul>
+              <li><a href="#products">Iron Sheets &amp; Roofing</a></li>
+              <li><a href="#products">Cement &amp; Concrete</a></li>
+              <li><a href="#products">Timber &amp; Wood</a></li>
+              <li><a href="#products">Pipes &amp; Plumbing</a></li>
+              <li><a href="#products">Paints &amp; Finishes</a></li>
+              <li><a href="#products">Tools &amp; Hardware</a></li>
+              <li><a href="#products">Electrical Supplies</a></li>
+              <li><a href="#products">Sanitary &amp; Bathroom</a></li>
+            </ul>
+          </div>
+          <div class="fg-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#video-section">Our Store</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#testimonials">Reviews</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="fg-col wide">
+            <h4>Contact</h4>
+            <div class="footer-clist">
+              <div><i class="fa fa-map-marker-alt"></i> Thika Road, Nairobi, Kenya</div>
+              <div><i class="fa fa-phone"></i> <a href="tel:0733227794">0733 22 77 94</a></div>
+              <div><i class="fa fa-phone"></i> <a href="tel:0728671110">0728 67 11 10</a></div>
+              <div><i class="fa fa-phone"></i> <a href="tel:0737898403">0737 89 84 03</a></div>
+              <div><i class="fa fa-envelope"></i> <a href="mailto:frankimservices@gmail.com">frankimservices@gmail.com</a></div>
+            </div>
+            <div class="footer-hrs">
+              <strong>Mon–Sat:</strong> 7:00 AM – 8:00 PM<br>
+              <strong>Sunday:</strong> 10:00 AM – 4:00 PM
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div class="container footer-base-inner">
+        <p>&copy; 2026 Frankim Services. All rights reserved. | Thika Road, Nairobi, Kenya</p>
+        <div class="fpay"><span><i class="fa fa-mobile-alt"></i> M-Pesa</span><span><i class="fa fa-university"></i> Bank</span><span><i class="fa fa-money-bill"></i> Cash</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-backdrop" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h3><i class="fa fa-shopping-cart"></i> My Cart</h3>
+      <button onclick="toggleCart()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="cart-body" id="cartItems">
+      <div class="empty-cart"><i class="fa fa-shopping-basket"></i><p>Cart is empty</p><small>Add products to enquire or order</small></div>
+    </div>
+    <div class="cart-foot" id="cartFooter" style="display:none">
+      <div class="cart-sum"><span>Items selected:</span><strong id="cartCount2">0</strong></div>
+      <button class="btn-primary full-w" onclick="openPayment()"><i class="fa fa-lock"></i> Proceed to Order</button>
+      <a href="tel:0733227794" class="btn-outline-bl full-w"><i class="fa fa-phone"></i> Call to Confirm Order</a>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT MODAL ===== -->
+  <div class="modal-bg" id="paymentModal" onclick="closePaymentOutside(event)">
+    <div class="modal-box">
+      <div class="modal-hd"><h3><i class="fa fa-lock"></i> Place Your Order</h3><button onclick="closePayment()"><i class="fa fa-times"></i></button></div>
+      <div class="modal-bd">
+        <div id="payStep1">
+          <p class="pay-intro">Items in cart: <strong id="modalItemCount">0</strong></p>
+          <h4>Choose Payment Method</h4>
+          <div class="pay-methods">
+            <button class="pmb active" onclick="selectPayMethod('mpesa',this)"><div class="pm-ic mpesa"><i class="fa fa-mobile-alt"></i></div><div><strong>M-Pesa</strong><small>STK Push to your phone</small></div></button>
+            <button class="pmb" onclick="selectPayMethod('bank',this)"><div class="pm-ic bank"><i class="fa fa-university"></i></div><div><strong>Bank Transfer</strong><small>Pay to our account</small></div></button>
+            <button class="pmb" onclick="selectPayMethod('cash',this)"><div class="pm-ic cash"><i class="fa fa-money-bill"></i></div><div><strong>Cash</strong><small>At store or on delivery</small></div></button>
+          </div>
+          <div id="mpesaForm" class="pay-form">
+            <div class="fgrp"><label>Full Name</label><input type="text" id="payName" placeholder="Your full name"/></div>
+            <div class="fgrp"><label>M-Pesa Number</label><input type="tel" id="payPhone" placeholder="07XXXXXXXX" maxlength="10"/></div>
+            <div class="fgrp"><label>Delivery Address (optional)</label><input type="text" id="payAddr" placeholder="e.g. Thika Rd, Gate 5"/></div>
+            <div class="mpesa-tip"><i class="fa fa-info-circle"></i> You'll receive an M-Pesa prompt. Enter your PIN to complete. Paybill: <strong>522522</strong> | Acct: <strong>FRANKIM</strong></div>
+            <button class="btn-primary full-w" onclick="submitMpesa()"><i class="fa fa-mobile-alt"></i> Send M-Pesa Request</button>
+          </div>
+          <div id="bankForm" class="pay-form" style="display:none">
+            <div class="bank-box"><h4>Bank Details</h4>
+              <table class="btable"><tr><td>Bank</td><td><b>Equity Bank</b></td></tr><tr><td>Account Name</td><td><b>Frankim Services</b></td></tr><tr><td>Account No.</td><td><b>0123456789</b></td></tr><tr><td>Branch</td><td><b>Thika Road</b></td></tr></table>
+            </div>
+            <div class="fgrp"><label>Your Name</label><input type="text" placeholder="Name used in transfer"/></div>
+            <div class="fgrp"><label>Your Phone</label><input type="tel" placeholder="07XXXXXXXX"/></div>
+            <button class="btn-primary full-w" onclick="submitBank()"><i class="fa fa-check"></i> I've Transferred</button>
+          </div>
+          <div id="cashForm" class="pay-form" style="display:none">
+            <div class="cash-tip"><i class="fa fa-info-circle"></i> Pay cash when collecting from store or upon delivery to your site.</div>
+            <div class="fgrp"><label>Your Name</label><input type="text" placeholder="Full name"/></div>
+            <div class="fgrp"><label>Your Phone</label><input type="tel" placeholder="07XXXXXXXX"/></div>
+            <div class="fgrp"><label>Preferred Date</label><input type="date" id="pickupDate"/></div>
+            <button class="btn-primary full-w" onclick="submitCash()"><i class="fa fa-check"></i> Confirm Order</button>
+          </div>
+        </div>
+        <div id="paySuccess" style="display:none">
+          <div class="success-scr">
+            <div class="succ-ic"><i class="fa fa-check-circle"></i></div>
+            <h3>Order Confirmed!</h3>
+            <p id="successMsg">Your order has been placed. We'll call you to confirm.</p>
+            <div class="ref-box"><small>Order Reference</small><strong id="orderRef">FRK-XXXXXX</strong></div>
+            <a href="tel:0733227794" class="btn-primary full-w"><i class="fa fa-phone"></i> Call Us: 0733 22 77 94</a>
+            <button class="btn-outline-bl full-w" onclick="closePayment();clearCart();">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== FLOATING ACTIONS ===== -->
+  <div class="floaters">
+    <a href="https://wa.me/254733227794" target="_blank" class="floater wa-f" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:0733227794" class="floater call-f" title="Call"><i class="fa fa-phone"></i></a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
